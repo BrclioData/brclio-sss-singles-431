@@ -10,4 +10,4 @@
 >
 > 逐项验收网页、tracks.json、singles-audio.json、singles-video.json 和各媒体路径。核对每首的音视频、字节数、内容类型，以及视频的 HTTP Range 播放。按实际部署返回主页和两份 JSON 的最终 HTTPS 地址。
 >
-> 原有 [精选单曲站点](https://59.media.bornforthis.cn/) 的历史部署批次为 412 首，其余 19 首已有原始文件。该历史分配见 catalog.json 中的 `baseline_vercel_selected`。本仓库可独立发布到新域名。若要切换旧域名，先核对该域名现有服务范围，再按所有者指定的域名切换。旧站、原始分仓及其 DNS 的迁移需另行指定。
+> 当前正式入口为 [精选单曲站点](https://media.bornforthis.cn/)。该站点的音频清单和视频清单分别为 `/singles-audio.json` 和 `/singles-video.json`，包含可直接使用的 HTTPS 地址。此前的 412 首与 19 首划分保存在 `baseline_vercel_selected`，仅供迁移选曲。新增站点可以独立部署，修改生产域名前请先记录当前解析及影响范围。

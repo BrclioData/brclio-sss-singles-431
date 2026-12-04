@@ -142,7 +142,7 @@ def owned_output(output):
             raise ValueError(f'Output contains an unmanaged entry: {entry}. Choose a new --output.')
 
 
-def build(selection, output):
+def build(selection, output, base_url="", release_redirects=False):
     if output.is_symlink():
         raise ValueError('Output cannot be a symbolic link')
     output = output.resolve()
@@ -165,8 +165,15 @@ def build(selection, output):
                     or any(p.is_symlink() for p in site.rglob('*'))):
                 raise ValueError('Missing index.html or invalid website assets in site/')
             shutil.copytree(site, stage)
-            write_feeds(stage, works)
+            write_feeds(stage, works, base_url, release_redirects)
             media = [work[kind] for work in works for kind in ('audio', 'video')]
+            if release_redirects:
+                expected = {('/' + f['path'], f['download_url']) for f in media if f['storage'] == 'github_release'}
+                config = json.loads((ROOT / 'vercel.json').read_text(encoding='utf-8'))
+                actual = {(r['source'], r['destination']) for r in config['redirects'] if r.get('permanent') is False}
+                if not expected <= actual:
+                    raise ValueError('A Release file has no configured playback redirect.')
+                media = [f for f in media if f['storage'] == 'git']
             with ThreadPoolExecutor(max_workers=4) as pool:
                 futures = [pool.submit(prepare_media, f, stage, output) for f in media]
                 for n, future in enumerate(futures, 1):
@@ -195,8 +202,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--selection', choices=('all', 'vercel-412', 'overflow-19'), default='all')
     parser.add_argument('--output', type=Path, default=ROOT / 'dist')
+    parser.add_argument('--base-url', default='', help='Canonical https:// origin or site directory for published feed links')
+    parser.add_argument('--release-redirects', action='store_true', help='Serve large original MP4s through redirects declared in vercel.json')
     args = parser.parse_args()
-    build(args.selection, args.output)
+    if args.base_url and not re.fullmatch(r"https://[a-zA-Z0-9.-]+(?:/[a-zA-Z0-9_/-]*)?/", args.base_url):
+        parser.error('--base-url must be an HTTPS site URL ending in /')
+    build(args.selection, args.output, args.base_url, args.release_redirects)
 
 
 if __name__ == '__main__':

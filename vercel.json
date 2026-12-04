@@ -1,0 +1,153 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "python3 build.py --base-url https://media.bornforthis.cn/ --release-redirects",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/originals/:id/audio.webm",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "audio/webm"
+        }
+      ]
+    },
+    {
+      "source": "/originals/:id/audio.m4a",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "audio/mp4"
+        }
+      ]
+    },
+    {
+      "source": "/:file(singles-audio|singles-video|tracks|catalog|audio-sources|video-sources).json",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/originals/wOVgRdravlo/video.mp4",
+      "destination": "https://github.com/BrclioData/brclio-sss-singles-431/releases/download/originals-v1/wOVgRdravlo.mp4",
+      "permanent": false
+    },
+    {
+      "source": "/originals/3zm5JMGIsRU/video.mp4",
+      "destination": "https://github.com/BrclioData/brclio-sss-singles-431/releases/download/originals-v1/3zm5JMGIsRU.mp4",
+      "permanent": false
+    },
+    {
+      "source": "/originals/RlG-QEwnLD8/video.mp4",
+      "destination": "https://github.com/BrclioData/brclio-sss-singles-431/releases/download/originals-v1/RlG-QEwnLD8.mp4",
+      "permanent": false
+    },
+    {
+      "source": "/originals/j6_CZXNAmAw/video.mp4",
+      "destination": "https://github.com/BrclioData/brclio-sss-singles-431/releases/download/originals-v1/j6_CZXNAmAw.mp4",
+      "permanent": false
+    },
+    {
+      "source": "/originals/wtX9hMdLuew/video.mp4",
+      "destination": "https://github.com/BrclioData/brclio-sss-singles-431/releases/download/originals-v1/wtX9hMdLuew.mp4",
+      "permanent": false
+    },
+    {
+      "source": "/originals/vmSN7TatwaM/video.mp4",
+      "destination": "https://github.com/BrclioData/brclio-sss-singles-431/releases/download/originals-v1/vmSN7TatwaM.mp4",
+      "permanent": false
+    },
+    {
+      "source": "/originals/-M7enVGkpKc/video.mp4",
+      "destination": "https://github.com/BrclioData/brclio-sss-singles-431/releases/download/originals-v1/-M7enVGkpKc.mp4",
+      "permanent": false
+    },
+    {
+      "source": "/originals/aWAOqzudtSM/video.mp4",
+      "destination": "https://github.com/BrclioData/brclio-sss-singles-431/releases/download/originals-v1/aWAOqzudtSM.mp4",
+      "permanent": false
+    },
+    {
+      "source": "/originals/frDB0McZYmc/video.mp4",
+      "destination": "https://github.com/BrclioData/brclio-sss-singles-431/releases/download/originals-v1/frDB0McZYmc.mp4",
+      "permanent": false
+    },
+    {
+      "source": "/originals/gMWyiU7ZWgA/video.mp4",
+      "destination": "https://github.com/BrclioData/brclio-sss-singles-431/releases/download/originals-v1/gMWyiU7ZWgA.mp4",
+      "permanent": false
+    },
+    {
+      "source": "/originals/e5BwVmidYwQ/video.mp4",
+      "destination": "https://github.com/BrclioData/brclio-sss-singles-431/releases/download/originals-v1/e5BwVmidYwQ.mp4",
+      "permanent": false
+    },
+    {
+      "source": "/originals/YaFSwBg1qvg/video.mp4",
+      "destination": "https://github.com/BrclioData/brclio-sss-singles-431/releases/download/originals-v1/YaFSwBg1qvg.mp4",
+      "permanent": false
+    },
+    {
+      "source": "/originals/Lxd64ix4sG4/video.mp4",
+      "destination": "https://github.com/BrclioData/brclio-sss-singles-431/releases/download/originals-v1/Lxd64ix4sG4.mp4",
+      "permanent": false
+    },
+    {
+      "source": "/originals/W0ubdDYJRmg/video.mp4",
+      "destination": "https://github.com/BrclioData/brclio-sss-singles-431/releases/download/originals-v1/W0ubdDYJRmg.mp4",
+      "permanent": false
+    },
+    {
+      "source": "/originals/zQ5bQ6tjl_M/video.mp4",
+      "destination": "https://github.com/BrclioData/brclio-sss-singles-431/releases/download/originals-v1/zQ5bQ6tjl_M.mp4",
+      "permanent": false
+    },
+    {
+      "source": "/originals/7jS9ObvOrZQ/video.mp4",
+      "destination": "https://github.com/BrclioData/brclio-sss-singles-431/releases/download/originals-v1/7jS9ObvOrZQ.mp4",
+      "permanent": false
+    },
+    {
+      "source": "/originals/9UasekNr8KI/video.mp4",
+      "destination": "https://github.com/BrclioData/brclio-sss-singles-431/releases/download/originals-v1/9UasekNr8KI.mp4",
+      "permanent": false
+    },
+    {
+      "source": "/originals/PmpJzVCIisc/video.mp4",
+      "destination": "https://github.com/BrclioData/brclio-sss-singles-431/releases/download/originals-v1/PmpJzVCIisc.mp4",
+      "permanent": false
+    },
+    {
+      "source": "/originals/jWUx3s_kxv0/video.mp4",
+      "destination": "https://github.com/BrclioData/brclio-sss-singles-431/releases/download/originals-v1/jWUx3s_kxv0.mp4",
+      "permanent": false
+    },
+    {
+      "source": "/originals/dGpxkD-hh8Q/video.mp4",
+      "destination": "https://github.com/BrclioData/brclio-sss-singles-431/releases/download/originals-v1/dGpxkD-hh8Q.mp4",
+      "permanent": false
+    },
+    {
+      "source": "/originals/fBoRMe38uAE/video.mp4",
+      "destination": "https://github.com/BrclioData/brclio-sss-singles-431/releases/download/originals-v1/fBoRMe38uAE.mp4",
+      "permanent": false
+    },
+    {
+      "source": "/originals/iHP8FGwzjJg/video.mp4",
+      "destination": "https://github.com/BrclioData/brclio-sss-singles-431/releases/download/originals-v1/iHP8FGwzjJg.mp4",
+      "permanent": false
+    },
+    {
+      "source": "/site/:rest*",
+      "destination": "/:rest*",
+      "permanent": false
+    }
+  ]
+}

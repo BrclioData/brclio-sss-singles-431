@@ -8,6 +8,8 @@ let page = 0;
 let activeSong;
 let activeKind;
 let media;
+let feedUrl;
+let feedBase;
 
 function node(tag, text, className) {
   const item = document.createElement(tag);
@@ -26,6 +28,15 @@ function releaseMedia() {
   previous.remove();
 }
 
+function mediaUrl(file) {
+  const published = new URL(file.playback_url || file.path, feedUrl);
+  const canonicalOrigin = feedBase ? new URL(feedBase, feedUrl).origin : published.origin;
+  if (file.path && canonicalOrigin !== feedUrl.origin) {
+    return new URL(file.path, feedUrl).href;
+  }
+  return published.href;
+}
+
 function selectSong(song, kind, autoplay) {
   releaseMedia();
   activeSong = song;
@@ -35,12 +46,17 @@ function selectSong(song, kind, autoplay) {
   current.controls = true;
   current.preload = 'metadata';
   current.playsInline = true;
-  current.src = song[kind].playback_url;
+  current.src = mediaUrl(song[kind]);
   element('screen').replaceChildren(current);
   element('player-title').textContent = song.title;
-  element('player-kind').textContent = kind === 'audio' ? '原音频' : '原视频';
+  const kindLabel = kind === 'audio' ? '音频' : '视频';
+  element('player-kind').textContent = '原' + kindLabel;
   element('switch-kind').textContent = kind === 'audio' ? '切换到视频' : '切换到音频';
   element('open-file').href = current.src;
+  element('open-file').textContent = '打开' + kindLabel + '原件';
+  element('file-label').textContent = kindLabel + '直链';
+  element('file-url').value = current.src;
+  element('copy-status').textContent = '';
   element('player-status').textContent = '';
   current.addEventListener('error', () => {
     if (media === current) element('player-status').textContent = '浏览器未能播放该文件。请尝试打开原件。';
@@ -106,6 +122,19 @@ element('switch-kind').addEventListener('click', () => {
   selectSong(activeSong, activeKind === 'audio' ? 'video' : 'audio', true);
 });
 element('close').addEventListener('click', () => dialog.close());
+element('copy-file').addEventListener('click', async () => {
+  const address = element('file-url');
+  const link = address.value;
+  try {
+    await navigator.clipboard.writeText(link);
+    if (address.value === link) element('copy-status').textContent = '已复制链接。';
+  } catch {
+    if (address.value !== link) return;
+    address.focus();
+    address.select();
+    element('copy-status').textContent = '已选中链接，可以手动复制。';
+  }
+});
 dialog.addEventListener('close', () => {
   releaseMedia();
   const url = new URL(location.href);
@@ -118,6 +147,8 @@ async function loadCatalog() {
   const response = await fetch('./tracks.json');
   if (!response.ok) throw Error(String(response.status));
   const feed = await response.json();
+  feedUrl = new URL(response.url);
+  feedBase = feed.base_url;
   catalog = feed.works;
   element('inventory').textContent = catalog.length + ' 首单曲 · 原音频和带声原视频 · 不含合集';
   for (const category of new Set(catalog.map(song => song.category).filter(Boolean))) {

@@ -30,7 +30,8 @@ button:disabled { color: #71737a; cursor: default; }
 .header-inner { min-height: 4.3rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .wordmark { color: var(--ink); font: bold 1.9rem/1 var(--serif); letter-spacing: -.06em; text-decoration: none; }
 .wordmark span { color: var(--blue); }
-.header-inner nav { display: flex; gap: 1.25rem; font-weight: 600; font-size: .88rem; }
+.header-inner nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 1.15rem; font-weight: 600; font-size: .88rem; }
+.header-inner nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .intro { padding-block: clamp(2rem, 6vw, 4.7rem) clamp(1.6rem, 4vw, 3.2rem); }
 h1, h2 { font-family: var(--serif); }
 h1 { margin: 0; font-size: clamp(2.3rem, 5.5vw, 4.25rem); line-height: 1.22; }
@@ -64,14 +65,22 @@ h2 { margin: .8rem 0 1rem; font-size: clamp(1.35rem, 3.5vw, 2rem); line-height: 
 audio, video { display: block; width: 100%; }
 video { background: #111; max-height: 54vh; }
 #player-status { margin: .6rem 0; font-size: .9rem; color: var(--muted); }
-.player-actions { margin-top: 1rem; }
+.player-actions { margin-top: 1rem; flex-wrap: wrap; }
+.file-link { margin-top: 1.2rem; padding-top: .8rem; border-top: 1px solid var(--line); }
+.file-link label { font-size: .85rem; font-weight: 650; color: var(--muted); }
+.file-controls { display: flex; align-items: stretch; gap: .45rem; margin-top: .3rem; }
+.file-controls input { width: 100%; min-width: 0; border: 1px solid #a8a8a1; border-radius: .35rem; padding: .4rem .6rem; background: var(--paper); font-size: 1rem; }
+.file-controls button { flex: none; }
+#copy-status { margin: .35rem 0 0; color: var(--muted); font-size: .85rem; }
+#copy-status:empty { margin: 0; }
 @media (max-width: 900px) {
   .header-inner, main { width: min(100% - 2rem, 68rem); }
 }
 @media (max-width: 36rem) {
-  .header-inner { min-height: 3.6rem; }
-  .header-inner nav { gap: .75rem; }
+  .header-inner { align-items: flex-start; flex-direction: column; gap: .15rem; padding-block: .8rem .35rem; }
+  .header-inner nav { justify-content: flex-start; gap: 0 1rem; }
   .search-tools { grid-template-columns: 1fr; gap: .6rem; }
   .songs li { align-items: flex-start; flex-direction: column; gap: .45rem; }
-  .controls button, .pagination button { min-height: 2.75rem; }
+  .controls button, .pagination button, dialog button, #open-file { min-height: 2.75rem; }
+  #open-file { display: inline-flex; align-items: center; }
 }

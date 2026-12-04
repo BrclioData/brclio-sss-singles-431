@@ -14,9 +14,12 @@
   <header class="app-header">
     <div class="header-inner">
       <a class="wordmark" href="./" aria-label="Brclio 精选儿歌首页">Brclio<span aria-hidden="true">.</span></a>
-      <nav aria-label="JSON 曲目清单">
+      <nav aria-label="曲目和文件链接清单">
         <a href="./singles-audio.json">音频 JSON</a>
         <a href="./singles-video.json">视频 JSON</a>
+        <a href="./tracks.json">配对 JSON</a>
+        <a href="./links.md">链接清单（Markdown）</a>
+        <a href="./links.csv">链接表（CSV）</a>
       </nav>
     </div>
   </header>
@@ -43,7 +46,7 @@
         <button id="next" type="button">下一页</button>
       </nav>
     </section>
-    <noscript><p>请启用 JavaScript 播放歌曲，或从页面顶部打开音频、视频 JSON 获取文件路径。</p></noscript>
+    <noscript><p>请启用 JavaScript 播放歌曲，或打开<a href="./links.md">曲目链接清单</a>查看原件地址。</p></noscript>
   </main>
 
   <dialog id="player" aria-labelledby="player-title">
@@ -56,7 +59,15 @@
     <p id="player-status" role="status"></p>
     <div class="player-actions">
       <button id="switch-kind" type="button"></button>
-      <a id="open-file">打开原件</a>
+      <a id="open-file" target="_blank" rel="noopener">打开原件</a>
+    </div>
+    <div class="file-link">
+      <label for="file-url" id="file-label">原件直链</label>
+      <div class="file-controls">
+        <input id="file-url" type="url" readonly dir="ltr" spellcheck="false">
+        <button id="copy-file" type="button">复制链接</button>
+      </div>
+      <p id="copy-status" role="status"></p>
     </div>
   </dialog>
   <!-- Page design adapted from Brclio Design System (Brclio), CC BY-NC-SA 4.0.
