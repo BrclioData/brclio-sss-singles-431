@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fefcf6">
+  <meta name="color-scheme" content="light">
+  <title>精选儿歌单曲 · Brclio</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./player.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#search">跳到曲目搜索</a>
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="wordmark" href="./" aria-label="Brclio 精选儿歌首页">Brclio<span aria-hidden="true">.</span></a>
+      <nav aria-label="JSON 曲目清单">
+        <a href="./singles-audio.json">音频 JSON</a>
+        <a href="./singles-video.json">视频 JSON</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <header class="intro">
+      <h1>精选儿歌单曲</h1>
+      <p id="inventory">正在读取曲目…</p>
+    </header>
+    <section class="catalog" aria-label="曲目目录">
+      <div class="search-tools">
+        <label for="search">搜索曲目
+          <input id="search" type="search" placeholder="输入歌名或曲目 ID" autocomplete="off">
+        </label>
+        <label for="category">歌曲分类
+          <select id="category"><option value="">全部分类</option></select>
+        </label>
+      </div>
+      <p id="count" class="results" aria-live="polite"></p>
+      <ul id="songs" class="songs" aria-label="曲目"></ul>
+      <nav id="pagination" class="pagination" aria-label="曲目翻页" hidden>
+        <button id="prev" type="button">上一页</button>
+        <span id="page"></span>
+        <button id="next" type="button">下一页</button>
+      </nav>
+    </section>
+    <noscript><p>请启用 JavaScript 播放歌曲，或从页面顶部打开音频、视频 JSON 获取文件路径。</p></noscript>
+  </main>
+
+  <dialog id="player" aria-labelledby="player-title">
+    <div class="dialog-heading">
+      <p id="player-kind"></p>
+      <button id="close" type="button">关闭</button>
+    </div>
+    <h2 id="player-title" tabindex="-1"></h2>
+    <div id="screen"></div>
+    <p id="player-status" role="status"></p>
+    <div class="player-actions">
+      <button id="switch-kind" type="button"></button>
+      <a id="open-file">打开原件</a>
+    </div>
+  </dialog>
+  <!-- Page design adapted from Brclio Design System (Brclio), CC BY-NC-SA 4.0.
+       https://github.com/Brclio/brclio-design-system • https://creativecommons.org/licenses/by-nc-sa/4.0/ -->
+</body>
+</html>
